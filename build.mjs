@@ -113,36 +113,24 @@ layout({
 <p class="lead muted">AI does not have to be a big, risky overhaul. Pick one task that eats your week, like answering calls or chasing invoices. We set it up, your crew keeps working the way they always have, and you decide if you ever want more.</p>
 <div class="row"><a class="btn" href="/contact">Book a free audit</a><a class="btn-ghost" href="#start">How small can we start?</a></div>
 </div>
-<div class="card order">
-<div class="eyebrow" style="color:#9DB0CC;display:flex;justify-content:space-between"><span>Work order № 001</span><span>Example</span></div>
-<h3>After-hours phone answering</h3>
-<div>
-<div class="line"><span>Scope</span><span>Answer, qualify, book the job</span></div>
-<div class="line"><span>Connects to</span><span>Phone line, calendar, CRM</span></div>
-<div class="line"><span>Changes for your crew</span><span>None</span></div>
-<div class="line"><span>Price</span><span>Fixed, quoted after the audit</span></div>
-<div class="line" style="padding-bottom:0"><span>Status</span><span style="color:#FF8A33;font-weight:600">Live</span></div>
-</div>
-</div>
-</section></div>
-
-<section class="pad" style="padding-bottom:72px"><div class="wrap stack-lg">
-<div class="stack narrow"><div class="eyebrow">Sound like your day?</div><h2>It all comes at you at once. AI puts it in order.</h2>
-<p class="muted" style="font-size:19px">Calls, texts, emails, and overdue invoices do not wait their turn. Crewscale sets up AI to catch each one, handle the routine ones, and hand you a short list of what actually needs you.</p></div>
-<p class="sr-only">Animation: missed calls, texts, emails and overdue invoices pile up faster and faster, pass through the Crewscale AI, and come out as a short organized summary: 6 calls answered, 4 jobs booked, 3 quotes sent, 2 invoices paid, and 1 item flagged for the owner.</p>
 <div class="flow" id="flow" aria-hidden="true">
+<div class="flow-top"><div class="flow-badge">Unread <b>0</b></div><div class="flow-core"><svg viewBox="0 0 28 28" fill="#0A1A2F"><rect x="2" y="16" width="6" height="10"/><rect x="11" y="9" width="6" height="17"/><rect x="20" y="2" width="6" height="24"/></svg></div><div class="flow-label">Crewscale AI</div></div>
+<div class="flow-area">
 <div class="flow-chaos"></div>
-<div style="position:relative"><div class="flow-badge" style="position:static;text-align:center;margin-bottom:18px">Unread <b>0</b></div><div class="flow-core"><svg viewBox="0 0 28 28" fill="#0A1A2F"><rect x="2" y="16" width="6" height="10"/><rect x="11" y="9" width="6" height="17"/><rect x="20" y="2" width="6" height="24"/></svg><small>Crewscale AI</small></div></div>
 <div class="flow-tidy"><div class="eyebrow">Same day, handled</div><h3>What happened while you worked</h3>
 <ul>
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>6</b>calls answered</li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>5</b>calls answered</li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>4</b>jobs booked on the calendar</li>
 <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>3</b>quotes sent and followed up</li>
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>2</b>overdue invoices paid</li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>1</b>overdue invoice paid</li>
 <li class="you"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2 4 2 4H5"/></svg><b>1</b>needs you: unhappy review, call back</li>
 </ul></div>
 </div>
-</div></section>
+</div>
+<p class="sr-only">Animation: phone notifications for missed calls, texts, emails and an overdue invoice pile up faster and faster, get pulled into the Crewscale AI, and come out as a short summary: 5 calls answered, 4 jobs booked, 3 quotes sent, 1 overdue invoice paid, and 1 item flagged for the owner.</p>
+</section></div>
+
+
 <section class="band"><div class="wrap grid3">
 <div><h2>Stop missing calls</h2><p>Every call, text, and web request gets an answer, day or night.</p></div>
 <div><h2>Get paid sooner</h2><p>Invoices go out on time and follow-up never forgets.</p></div>
