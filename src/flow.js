@@ -1,26 +1,31 @@
-// Hero motion graphic: phone notifications pile up faster and faster, get pulled into the
-// Crewscale AI block, and come out as a short ordered list. Loops while on screen.
+// Hero motion graphic. Phone notifications arrive faster and faster, flow down into the AI
+// tools, and tick up a simple summary. Everything moves on fixed tracks so it stays smooth,
+// and the whole drawing scales as one piece to fit its column.
 (function () {
-  var stage = document.getElementById('flow');
-  if (!stage) return;
-  var chaos = stage.querySelector('.flow-chaos'), core = stage.querySelector('.flow-core'),
-      rows = stage.querySelectorAll('.flow-tidy li'), tidy = stage.querySelector('.flow-tidy'),
-      badge = stage.querySelector('.flow-badge b');
-  // app: [background colour, white glyph]
-  var APP = {
-    msg:   ['#34C759', '<path fill="currentColor" d="M12 4c-4.7 0-8.5 3.1-8.5 7 0 2.2 1.2 4.1 3.2 5.400L6 20l3.9-1.700c.7.1 1.4.200 2.1.200 4.7 0 8.5-3.1 8.5-7s-3.8-7.5-8.5-7.500z"/>'],
-    mail:  ['#1E88E5', '<rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.500l8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'],
-    phone: ['#E5484D', '<path fill="currentColor" d="M6.6 3.500h3l1.6 4.2-2 1.300a9.5 9.5 0 0 0 5.8 5.800l1.3-2 4.2 1.600v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.700a2 2 0 0 1 2-2.200z"/>'],
-    vm:    ['#34C759', '<circle cx="7.5" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 15.200h9" stroke="currentColor" stroke-width="1.8"/>'],
-    bill:  ['#F59E0B', '<path d="M7 3.500h7l3.5 3.500v13.500H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12.500h5M10 16h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'],
-    star:  ['#6B7280', '<path fill="currentColor" d="M12 3.500l2.6 5.3 5.9.800-4.3 4.1 1 5.800L12 16.800l-5.2 2.7 1-5.8-4.3-4.1 5.9-.800z"/>']
+  var fit = document.getElementById('flow');
+  if (!fit) return;
+  var stage = fit.querySelector('.flow-stage'), inbox = fit.querySelector('.flow-inbox'),
+      clear = fit.querySelector('.flow-clear'), sum = fit.querySelector('.flow-sum'),
+      pace = fit.querySelector('.flow-pace'), counts = {};
+  fit.querySelectorAll('.flow-sum li').forEach(function (li) { counts[li.dataset.k] = li.querySelector('b'); });
+
+  function scale() { stage.style.setProperty('--s', (fit.clientWidth / 400).toFixed(4)); }
+  scale();
+  if (window.ResizeObserver) new ResizeObserver(scale).observe(fit); else window.addEventListener('resize', scale);
+
+  var APP = {   // [colour, glyph, summary row it feeds]
+    phone: ['#E5484D', '<path fill="currentColor" d="M6.6 3.5h3l1.6 4.2-2 1.3a9.5 9.5 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.700a2 2 0 0 1 2-2.200z"/>', 'call'],
+    vm:    ['#E5484D', '<circle cx="7.5" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 15.2h9" stroke="currentColor" stroke-width="1.8"/>', 'call'],
+    msg:   ['#34C759', '<path fill="currentColor" d="M12 4c-4.7 0-8.5 3.1-8.5 7 0 2.2 1.2 4.1 3.2 5.400L6 20l3.9-1.700c.7.1 1.4.2 2.1.2 4.7 0 8.5-3.1 8.5-7S16.7 4 12 4z"/>', 'msg'],
+    mail:  ['#1E88E5', '<rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7.5l8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>', 'mail'],
+    bill:  ['#F59E0B', '<path d="M7 3.5h7l3.5 3.5v13.500H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12.5h5M10 16h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 'bill'],
+    star:  ['#6B7280', '<path fill="currentColor" d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.800L12 16.800l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>', 'star']
   };
-  // [app, app label, title, text]
-  var ITEMS = [
+  var ITEMS = [   // [app, app label, title, preview]
     ['phone', 'Phone', 'Missed Call', '(704) 555-0142'],
     ['msg', 'Messages', 'Mike R.', 'Can you come Thursday instead?'],
     ['mail', 'Mail', 'Quote request: 12 units', 'Hi, we manage a complex off Monroe Rd'],
-    ['vm', 'Voicemail', '(980) 555-0117', '0:42 · New customer, please call back'],
+    ['vm', 'Voicemail', '(980) 555-0117', 'New customer, please call back'],
     ['msg', 'Messages', 'Dana', 'Are you guys still coming today?'],
     ['bill', 'Invoices', 'Invoice #1042', 'Overdue 45 days'],
     ['mail', 'Mail', 'Re: Re: estimate??', 'Just checking in on this again'],
@@ -32,81 +37,71 @@
     ['msg', 'Messages', '(803) 555-0161', 'How much for gutters?'],
     ['mail', 'Mail', 'Is tomorrow still on?', 'Have not heard back from anyone']
   ];
-  var AGO = ['now', 'now', '1m ago', 'now', '2m ago', 'now', '1m ago'];
-  var timers = [], running = false, visible = false;
+  var SLOT = 68, timers = [], running = false, visible = false, live = [];
   var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function slots(n) {           // one slot per card: two columns, evenly spaced rows, shuffled within reason
-    var w = chaos.clientWidth, h = chaos.clientHeight;
-    var cw = w >= 440 ? Math.floor((w - 14) / 2) : Math.min(230, Math.floor(w * 0.64));
-    var perCol = Math.ceil(n / 2), step = (h - 72) / Math.max(1, perCol - 1), out = [];
-    for (var i = 0; i < n; i++) {
-      var col = i % 2, row = Math.floor(i / 2);
-      out.push({ w: cw, x: col ? w - cw : 0, y: row * step + (col ? step * 0.45 : 0) });
-    }
-    // visit rows in a scattered order so the pile grows all over, not top to bottom
-    var order = [], k = 0; for (i = 0; i < n; i++) { order.push(out[k]); k = (k + 5) % n; }
-    return order;
+  function bump(k) {
+    var b = counts[k]; b.textContent = (+b.textContent) + 1;
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
   }
-
-  function note(i, n, slot) {
-    var it = ITEMS[i % ITEMS.length], app = APP[it[0]], el = document.createElement('div');
+  function place(el, slot, ms) {          // slots 0-2 are visible; slot 3 is the drop into the machine
+    el.style.transitionDuration = ms + 'ms';
+    if (slot < 3) { el.style.transform = 'translateY(' + slot * SLOT + 'px)'; el.style.opacity = '1'; }
+    else { el.style.transform = 'translateY(' + (3 * SLOT - 6) + 'px) scale(.14)'; el.style.opacity = '0'; }
+  }
+  function step(item, ms) {               // push everything down one slot, optionally adding a new card on top
+    live.forEach(function (o) { o.slot++; place(o.el, o.slot, ms); });
+    var gone = live.filter(function (o) { return o.slot >= 3; });
+    live = live.filter(function (o) { return o.slot < 3; });
+    gone.forEach(function (o) {
+      later(function () { bump(APP[o.app][2]); }, ms * 0.8);
+      later(function () { o.el.remove(); }, ms + 60);
+    });
+    if (!item) return;
+    var app = APP[item[0]], el = document.createElement('div');
     el.className = 'note';
     el.innerHTML = '<div class="app" style="background:' + app[0] + '"><svg viewBox="0 0 24 24">' + app[1] + '</svg></div>' +
-      '<div class="body"><div class="meta"><span>' + it[1] + '</span><span>' + AGO[i % AGO.length] + '</span></div>' +
-      '<strong>' + it[2] + '</strong><span class="txt">' + it[3] + '</span></div>';
-    var h = chaos.clientHeight;
-    el.style.width = slot.w + 'px';
-    el.style.left = Math.round(slot.x + (Math.random() * 16 - 8)) + 'px';
-    el.style.top = Math.round(Math.min(h - 70, slot.y + (Math.random() * 10 - 5))) + 'px';
-    el.style.setProperty('--r', (Math.random() * 7 - 3.5).toFixed(1) + 'deg');
-    el.style.zIndex = 10 + i;
-    if (i > n * 0.55) el.classList.add('frantic');
-    chaos.appendChild(el);
-    return el;
+      '<div class="body"><div class="meta"><span>' + item[1] + '</span><span>now</span></div><strong>' + item[2] +
+      '</strong><span class="txt">' + item[3] + '</span></div>';
+    el.style.transform = 'translateY(-' + SLOT + 'px)'; el.style.opacity = '0';
+    inbox.appendChild(el); void el.offsetWidth;
+    live.push({ el: el, slot: 0, app: item[0] });
+    place(el, 0, ms);
+  }
+
+  function finalState() {
+    var tot = {}; ITEMS.forEach(function (it) { var k = APP[it[0]][2]; tot[k] = (tot[k] || 0) + 1; });
+    for (var k in counts) counts[k].textContent = tot[k] || 0;
+    clear.classList.add('on'); sum.classList.add('done');
   }
 
   function cycle() {
-    timers.forEach(clearTimeout); timers = [];
-    chaos.innerHTML = ''; tidy.classList.remove('on'); core.classList.remove('busy');
-    rows.forEach(function (r) { r.classList.remove('on'); });
-    badge.textContent = '0';
-    var n = ITEMS.length, sl = slots(n), t = 400, gap = 900, cards = [];
-    for (var i = 0; i < n; i++) {
-      (function (i, at) {
-        later(function () { cards.push(note(i, n, sl[i])); badge.textContent = i + 1; }, at);
-      })(i, t);
-      t += gap; gap = Math.max(110, gap * 0.78);   // faster and faster
-    }
-    var pull = t + 900;
-    later(function () {
-      core.classList.add('busy');
-      var c = core.getBoundingClientRect();
-      cards.forEach(function (el, k) {
+    timers.forEach(clearTimeout); timers = []; live = [];
+    inbox.querySelectorAll('.note').forEach(function (n) { n.remove(); });
+    for (var k in counts) counts[k].textContent = '0';
+    clear.classList.remove('on'); sum.classList.remove('done'); stage.classList.remove('fade');
+    stage.classList.add('run'); pace.textContent = '';
+    var t = 500, gap = 1150;
+    ITEMS.forEach(function (it, i) {
+      (function (at, g) {
         later(function () {
-          var r = el.getBoundingClientRect();
-          el.classList.remove('frantic'); el.classList.add('pull');
-          el.style.transform = 'translate(' + (c.left + c.width / 2 - r.left - r.width / 2) + 'px,' +
-            (c.top + c.height / 2 - r.top - r.height / 2) + 'px) scale(.1)';
-          el.style.opacity = '0';
-          badge.textContent = Math.max(0, cards.length - k - 1);
-        }, k * 85);
-      });
-    }, pull);
-    var out = pull + n * 85 + 550;
-    later(function () { tidy.classList.add('on'); }, out);
-    rows.forEach(function (r, k) { later(function () { r.classList.add('on'); }, out + 350 + k * 420); });
-    later(function () { core.classList.remove('busy'); }, out + 350 + rows.length * 420);
-    later(function () { if (visible) cycle(); else running = false; }, out + 350 + rows.length * 420 + 4500);
+          step(it, Math.max(170, Math.min(420, g * 0.7)));
+          pace.textContent = g < 330 ? 'All at once' : g < 700 ? 'Picking up' : '';
+        }, at);
+      })(t, gap);
+      t += gap; gap = Math.max(240, gap * 0.82);        // faster and faster
+    });
+    for (var j = 0; j < 3; j++) { (function (at) { later(function () { step(null, 300); }, at); })(t + j * 330); }
+    var end = t + 3 * 330 + 400;
+    later(function () { stage.classList.remove('run'); pace.textContent = ''; clear.classList.add('on'); sum.classList.add('done'); }, end);
+    later(function () { stage.classList.add('fade'); }, end + 4600);
+    later(function () { if (visible) cycle(); else running = false; }, end + 5200);
   }
 
-  if (reduce) {   // no motion: show the end state
-    tidy.classList.add('on'); rows.forEach(function (r) { r.classList.add('on'); });
-    return;
-  }
+  if (reduce) { finalState(); return; }   // no motion: show the result
   new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting;
     if (visible && !running) { running = true; cycle(); }
-  }, { threshold: 0.25 }).observe(stage);
+  }, { threshold: 0.2 }).observe(fit);
 })();

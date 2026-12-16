@@ -1,11 +1,14 @@
 // Crewscale static site generator. No dependencies: `node build.mjs` writes ./dist
-import { mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, copyFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { site, services, industries, locations, guides } from './data/content.mjs';
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const pages = []; // { path, priority }
+// Asset URLs carry a content hash so browsers never mix a new page with an old cached stylesheet or script.
+const ver = (f) => '/' + f + '?v=' + createHash('sha1').update(readFileSync('src/' + f)).digest('hex').slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const svc = (slug) => services.find((s) => s.slug === slug);
@@ -42,7 +45,7 @@ function layout({ path, title, desc, body, schema = [], priority = 0.6 }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="${ver('styles.css')}">
 ${ld}
 </head>
 <body>
@@ -113,21 +116,23 @@ layout({
 <p class="lead muted">AI does not have to be a big, risky overhaul. Pick one task that eats your week, like answering calls or chasing invoices. We set it up, your crew keeps working the way they always have, and you decide if you ever want more.</p>
 <div class="row"><a class="btn" href="/contact">Book a free audit</a><a class="btn-ghost" href="#start">How small can we start?</a></div>
 </div>
-<div class="flow" id="flow" aria-hidden="true">
-<div class="flow-top"><div class="flow-badge">Unread <b>0</b></div><div class="flow-core"><svg viewBox="0 0 28 28" fill="#0A1A2F"><rect x="2" y="16" width="6" height="10"/><rect x="11" y="9" width="6" height="17"/><rect x="20" y="2" width="6" height="24"/></svg></div><div class="flow-label">Crewscale AI</div></div>
-<div class="flow-area">
-<div class="flow-chaos"></div>
-<div class="flow-tidy"><div class="eyebrow">Same day, handled</div><h3>What happened while you worked</h3>
+<div class="flow" aria-hidden="true"><div class="flow-fit" id="flow"><div class="flow-stage">
+<div class="flow-cap" style="top:0"><span>Everything hitting your phone</span><b class="flow-pace"></b></div>
+<div class="flow-inbox"><div class="flow-clear">Inbox clear. Nothing waiting on you.</div></div>
+<div class="flow-chute"><i></i><i></i></div>
+<div class="flow-machine"><div class="flow-cap"><span>AI tools, set up and run by Crewscale</span></div>
+<div class="flow-engines"><div class="engine"><span class="eq"><u></u><u></u><u></u></span>ChatGPT</div><div class="engine"><span class="eq"><u></u><u></u><u></u></span>Claude</div><div class="engine"><span class="eq"><u></u><u></u><u></u></span>Grok</div></div></div>
+<div class="flow-drop"><i></i><i></i></div>
+<div class="flow-sum"><div class="flow-cap"><span style="color:#FF8A33">Your day, sorted</span></div>
 <ul>
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>5</b>calls answered</li>
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>4</b>jobs booked on the calendar</li>
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>3</b>quotes sent and followed up</li>
-<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>1</b>overdue invoice paid</li>
-<li class="you"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2 4 2 4H5"/></svg><b>1</b>needs you: unhappy review, call back</li>
+<li data-k="call"><i class="dot" style="background:#E5484D"></i><span>Calls answered and booked</span><b>0</b></li>
+<li data-k="msg"><i class="dot" style="background:#34C759"></i><span>Texts replied to</span><b>0</b></li>
+<li data-k="mail"><i class="dot" style="background:#1E88E5"></i><span>Emails and quotes handled</span><b>0</b></li>
+<li data-k="bill"><i class="dot" style="background:#F59E0B"></i><span>Invoice reminders sent</span><b>0</b></li>
+<li data-k="star" class="you"><i class="dot" style="background:#FF8A33"></i><span>Flagged for you to handle</span><b>0</b></li>
 </ul></div>
-</div>
-</div>
-<p class="sr-only">Animation: phone notifications for missed calls, texts, emails and an overdue invoice pile up faster and faster, get pulled into the Crewscale AI, and come out as a short summary: 5 calls answered, 4 jobs booked, 3 quotes sent, 1 overdue invoice paid, and 1 item flagged for the owner.</p>
+</div></div></div>
+<p class="sr-only">Animation: missed calls, texts, emails and an overdue invoice arrive on a phone faster and faster. They flow into AI tools such as ChatGPT, Claude and Grok, set up and run by Crewscale, and come out as a simple summary: calls answered and booked, texts replied to, emails and quotes handled, invoice reminders sent, and one item flagged for the owner.</p>
 </section></div>
 
 
@@ -175,7 +180,7 @@ ${serviceList()}
 <div class="grid2">${guides.map((g) => `<a class="card stack" href="/guides/${g.slug}"><h3>${g.title}</h3><p class="muted" style="font-size:16px">${g.desc}</p></a>`).join('')}</div>
 </div></section>
 ${cta()}
-<script src="/flow.js" defer></script>`,
+<script src="${ver('flow.js')}" defer></script>`,
 });
 
 // ---------- Services ----------
@@ -352,7 +357,7 @@ layout({
 <p id="lead-msg" role="status" style="margin-top:16px;font-weight:600"></p>
 </div>
 </div></section>
-<script src="/form.js" defer></script>`,
+<script src="${ver('form.js')}" defer></script>`,
 });
 
 layout({
