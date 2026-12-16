@@ -299,18 +299,27 @@ layout({
 </div></section>${cta()}`,
 });
 
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const prettyDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 for (const g of guides) {
   const trail = [['Home', '/'], ['Guides', '/guides'], [g.title, `/guides/${g.slug}`]];
+  const schema = [crumbs(trail), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.updated || g.date, author: { '@id': site.domain + '/#org' }, publisher: { '@id': site.domain + '/#org' }, mainEntityOfPage: site.domain + `/guides/${g.slug}` }];
+  if (g.faq) schema.push(faqSchema(g.faq));
+  const toc = g.sections.map((s) => [s.h, slugify(s.h)]);
+  if (g.faq) toc.push(['Common questions', 'faq']);
   layout({
     path: `/guides/${g.slug}`, priority: 0.7,
-    title: `${g.title} | Crewscale`, desc: g.desc,
-    schema: [crumbs(trail), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.date, author: { '@id': site.domain + '/#org' }, publisher: { '@id': site.domain + '/#org' }, mainEntityOfPage: site.domain + `/guides/${g.slug}` }],
+    title: `${g.title} | Crewscale`, desc: g.desc, schema,
     body: `${crumbNav([['Home', '/'], ['Guides', '/guides'], ['Guide', `/guides/${g.slug}`]])}
-<article class="pad" style="padding-top:48px"><div class="wrap stack-lg" style="max-width:820px">
-<div class="stack"><div class="eyebrow">Guide</div><h1 style="font-size:clamp(34px,4.6vw,56px)">${g.title}</h1><p class="muted" style="font-size:20px">${g.intro}</p></div>
-${g.sections.map((s) => `<div class="stack"><h2 style="font-size:30px">${s.h}</h2>${s.p.map((p) => `<p class="soft">${p}</p>`).join('')}</div>`).join('\n')}
+<article class="pad" style="padding-top:48px"><div class="wrap stack-lg" style="max-width:860px">
+<div class="stack"><div class="eyebrow">Guide · Updated ${prettyDate(g.updated || g.date)}</div><h1 style="font-size:clamp(34px,4.6vw,56px)">${g.title}</h1><p class="muted" style="font-size:20px">${g.intro}</p></div>
+${g.takeaways ? `<div class="card pick stack"><div class="eyebrow">Key takeaways</div><ul class="checks soft">${g.takeaways.map((t) => `<li>${t}</li>`).join('')}</ul></div>` : ''}
+${g.table ? `<div class="stack"><h2 style="font-size:30px" id="at-a-glance">At a glance</h2><div class="tablewrap"><table><thead><tr>${g.table.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${g.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
+<nav class="toc" aria-label="On this page"><div class="eyebrow" style="color:#9DB0CC">On this page</div><ol>${toc.map(([h, id]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ol></nav>
+${g.sections.map((s) => `<div class="stack"><h2 style="font-size:30px" id="${slugify(s.h)}">${s.h}</h2>${s.p.map((p) => `<p class="soft">${p}</p>`).join('')}</div>`).join('\n')}
+${g.faq ? `<div class="stack"><h2 style="font-size:30px" id="faq">Common questions</h2>${faqBlock(g.faq)}</div>` : ''}
 <div class="card pick stack"><div class="eyebrow">Want help picking your first process?</div><p class="soft">A free 30-minute audit finds the one task worth fixing first. You keep the plan either way.</p><div><a class="btn" href="/contact">Book a free audit</a></div></div>
-<div class="stack"><h2 style="font-size:26px">Related</h2><div class="chips">${g.related.map(svc).map((s) => `<a href="/services/${s.slug}">${s.name}</a>`).join('')}${guides.filter((o) => o !== g).map((o) => `<a href="/guides/${o.slug}">${o.title.split(/[:(?]/)[0].trim()}</a>`).join('')}</div></div>
+<div class="stack"><h2 style="font-size:26px">Related</h2><div class="chips">${g.related.map(svc).map((s) => `<a href="/services/${s.slug}">${s.name}</a>`).join('')}${guides.filter((o) => o !== g).map((o) => `<a href="/guides/${o.slug}">${o.short || o.title.split(/[:(?]/)[0].trim()}</a>`).join('')}</div></div>
 </div></article>`,
   });
 }
