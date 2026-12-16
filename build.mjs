@@ -116,23 +116,20 @@ layout({
 <p class="lead muted">AI does not have to be a big, risky overhaul. Pick one task that eats your week, like answering calls or chasing invoices. We set it up, your crew keeps working the way they always have, and you decide if you ever want more.</p>
 <div class="row"><a class="btn" href="/contact">Book a free audit</a><a class="btn-ghost" href="#start">How small can we start?</a></div>
 </div>
-<div class="flow" aria-hidden="true"><div class="flow-fit" id="flow"><div class="flow-stage">
-<div class="flow-cap" style="top:0"><span>Everything hitting your phone</span><b class="flow-pace"></b></div>
-<div class="flow-inbox"><div class="flow-clear">Inbox clear. Nothing waiting on you.</div></div>
-<div class="flow-chute"><i></i><i></i></div>
-<div class="flow-machine"><div class="flow-cap"><span>AI tools, set up and run by Crewscale</span></div>
-<div class="flow-engines"><div class="engine"><span class="eq"><u></u><u></u><u></u></span>ChatGPT</div><div class="engine"><span class="eq"><u></u><u></u><u></u></span>Claude</div><div class="engine"><span class="eq"><u></u><u></u><u></u></span>Grok</div></div></div>
-<div class="flow-drop"><i></i><i></i></div>
-<div class="flow-sum"><div class="flow-cap"><span style="color:#FF8A33">Your day, sorted</span></div>
-<ul>
-<li data-k="call"><i class="dot" style="background:#E5484D"></i><span>Calls answered and booked</span><b>0</b></li>
-<li data-k="msg"><i class="dot" style="background:#34C759"></i><span>Texts replied to</span><b>0</b></li>
-<li data-k="mail"><i class="dot" style="background:#1E88E5"></i><span>Emails and quotes handled</span><b>0</b></li>
-<li data-k="bill"><i class="dot" style="background:#F59E0B"></i><span>Invoice reminders sent</span><b>0</b></li>
-<li data-k="star" class="you"><i class="dot" style="background:#FF8A33"></i><span>Flagged for you to handle</span><b>0</b></li>
-</ul></div>
-</div></div></div>
-<p class="sr-only">Animation: missed calls, texts, emails and an overdue invoice arrive on a phone faster and faster. They flow into AI tools such as ChatGPT, Claude and Grok, set up and run by Crewscale, and come out as a simple summary: calls answered and booked, texts replied to, emails and quotes handled, invoice reminders sent, and one item flagged for the owner.</p>
+<div class="flow" aria-hidden="true"><div class="flow-fit" id="flow"><div class="flow-stage"><div class="flow-strip">
+<div class="flow-cap"><span>Everything hitting your phone</span><b class="flow-unread"></b></div>
+<div class="flow-more"></div>
+<div class="flow-machine reveal"><div class="flow-cap"><span>AI tools, set up and run by Crewscale</span><b class="flow-prog"></b></div>
+<div class="flow-engines"><div class="engine"><span class="eq"><u></u><u></u><u></u></span>ChatGPT</div><div class="engine"><span class="eq"><u></u><u></u><u></u></span>Claude</div><div class="engine"><span class="eq"><u></u><u></u><u></u></span>Grok</div></div>
+<div class="flow-bar"><i></i></div></div>
+<div class="flow-outs"><div class="flow-out reveal"><div class="flow-cap"><span style="color:#FF8A33">Handled for you</span></div>
+<div class="flow-big"><b>13 of 14</b><span>taken care of, start to finish</span></div>
+<div class="flow-chips"><div><i style="background:#E5484D"></i>4 calls answered</div><div><i style="background:#34C759"></i>4 texts replied to</div><div><i style="background:#1E88E5"></i>4 emails handled</div><div><i style="background:#F59E0B"></i>1 invoice reminder</div></div></div>
+<div class="flow-out reveal"><div class="flow-cap"><span style="color:#FF8A33">What it noticed</span></div>
+<ul><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>2 quote requests worth chasing today</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>The same number called 3 times</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Invoice #1042 is 45 days overdue</li></ul></div>
+<div class="flow-out flow-you reveal"><b>1</b><div><small>Needs you</small>A 2-star review. Call this customer back.</div></div></div>
+</div></div></div></div>
+<p class="sr-only">Animation: missed calls, texts, emails and an overdue invoice pile up on a phone faster and faster. They slide down into AI tools such as ChatGPT, Claude and Grok, set up and run by Crewscale. Out come the results: 13 of 14 items handled, including 4 calls answered, 4 texts replied to, 4 emails handled and 1 invoice reminder; three insights the AI noticed; and 1 item flagged for the owner.</p>
 </section></div>
 
 
