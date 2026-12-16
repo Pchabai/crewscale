@@ -1,7 +1,7 @@
 // Crewscale static site generator. No dependencies: `node build.mjs` writes ./dist
 import { mkdirSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { site, services, industries, locations } from './data/content.mjs';
+import { site, services, industries, locations, guides } from './data/content.mjs';
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
@@ -50,7 +50,7 @@ ${ld}
 <header class="top wrap">
 <a class="brand" href="/">${logo}Crewscale</a>
 <nav class="main" aria-label="Main">
-<a href="/#start">Start small</a><a href="/services">Services</a><a href="/industries">Industries</a><a href="/about">About</a>
+<a href="/#start">Start small</a><a href="/services">Services</a><a href="/industries">Industries</a><a href="/guides">Guides</a><a href="/about">About</a>
 <a class="btn" href="/contact">Book an audit</a>
 </nav>
 </header>
@@ -60,7 +60,7 @@ ${body}
 </main>
 <footer class="site">
 <div class="wrap grid4">
-<div><a class="brand" href="/">${logo}Crewscale</a><p class="muted" style="margin-top:12px">AI implementation for small business. Based in ${site.city}, ${site.region}.</p></div>
+<div><a class="brand" href="/">${logo}Crewscale</a><p class="muted" style="margin-top:12px">AI implementation for small business. Based in ${site.city}, ${site.region}.</p><h4 style="margin-top:24px">Guides</h4><ul>${guides.map((g) => `<li><a href="/guides/${g.slug}">${g.short || g.title.split(/[:(?]/)[0].trim()}</a></li>`).join('')}</ul></div>
 <div><h4>Services</h4><ul>${services.map((s) => `<li><a href="/services/${s.slug}">${s.name}</a></li>`).join('')}</ul></div>
 <div><h4>Industries</h4><ul>${industries.map((i) => `<li><a href="/industries/${i.slug}">${cap(i.name)}</a></li>`).join('')}</ul></div>
 <div><h4>Areas</h4><ul>${locations.map((l) => `<li><a href="/locations/${l.slug}">${l.city}, ${l.st}</a></li>`).join('')}</ul></div>
@@ -163,6 +163,11 @@ ${serviceList()}
 <p><a href="/about" style="color:#FF8A33;font-weight:600">More about how we work →</a></p></div>
 <div class="stack"><div class="eyebrow" style="color:#9DB0CC">Who we work with</div>
 <div class="chips">${industries.map((i) => `<a href="/industries/${i.slug}">${cap(i.name)}</a>`).join('')}</div></div>
+</div></section>
+
+<section class="pad alt"><div class="wrap stack-lg">
+<div class="stack narrow"><div class="eyebrow">Guides</div><h2>Straight answers before you spend anything</h2></div>
+<div class="grid2">${guides.map((g) => `<a class="card stack" href="/guides/${g.slug}"><h3>${g.title}</h3><p class="muted" style="font-size:16px">${g.desc}</p></a>`).join('')}</div>
 </div></section>
 ${cta()}`,
 });
@@ -272,6 +277,36 @@ ${reassure}
   });
 }
 
+// ---------- Guides ----------
+layout({
+  path: '/guides', priority: 0.8,
+  title: 'AI guides for small business owners | Crewscale',
+  desc: 'Plain-English guides on putting AI to work in a small business: where to start, what to automate first, and what it is honestly worth.',
+  schema: [crumbs([['Home', '/'], ['Guides', '/guides']])],
+  body: `${crumbNav([['Home', '/'], ['Guides', '/guides']])}
+<section class="pad" style="padding-top:48px"><div class="wrap stack-lg">
+<div class="stack narrow"><div class="eyebrow">Guides</div><h1>AI guides for small business owners</h1>
+<p class="muted" style="font-size:20px">No hype and no jargon. Practical answers to the questions owners ask us most.</p></div>
+<div class="grid2">${guides.map((g) => `<a class="card stack" href="/guides/${g.slug}"><h2 style="font-size:24px;line-height:1.2">${g.title}</h2><p class="muted" style="font-size:16px">${g.desc}</p></a>`).join('')}</div>
+</div></section>${cta()}`,
+});
+
+for (const g of guides) {
+  const trail = [['Home', '/'], ['Guides', '/guides'], [g.title, `/guides/${g.slug}`]];
+  layout({
+    path: `/guides/${g.slug}`, priority: 0.7,
+    title: `${g.title} | Crewscale`, desc: g.desc,
+    schema: [crumbs(trail), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.date, author: { '@id': site.domain + '/#org' }, publisher: { '@id': site.domain + '/#org' }, mainEntityOfPage: site.domain + `/guides/${g.slug}` }],
+    body: `${crumbNav([['Home', '/'], ['Guides', '/guides'], ['Guide', `/guides/${g.slug}`]])}
+<article class="pad" style="padding-top:48px"><div class="wrap stack-lg" style="max-width:820px">
+<div class="stack"><div class="eyebrow">Guide</div><h1 style="font-size:clamp(34px,4.6vw,56px)">${g.title}</h1><p class="muted" style="font-size:20px">${g.intro}</p></div>
+${g.sections.map((s) => `<div class="stack"><h2 style="font-size:30px">${s.h}</h2>${s.p.map((p) => `<p class="soft">${p}</p>`).join('')}</div>`).join('\n')}
+<div class="card pick stack"><div class="eyebrow">Want help picking your first process?</div><p class="soft">A free 30-minute audit finds the one task worth fixing first. You keep the plan either way.</p><div><a class="btn" href="/contact">Book a free audit</a></div></div>
+<div class="stack"><h2 style="font-size:26px">Related</h2><div class="chips">${g.related.map(svc).map((s) => `<a href="/services/${s.slug}">${s.name}</a>`).join('')}${guides.filter((o) => o !== g).map((o) => `<a href="/guides/${o.slug}">${o.title.split(/[:(?]/)[0].trim()}</a>`).join('')}</div></div>
+</div></article>`,
+  });
+}
+
 // ---------- About / Contact / 404 ----------
 layout({
   path: '/about', priority: 0.5,
@@ -329,5 +364,5 @@ const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `<url><loc>${site.domain}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
 writeFileSync(join(OUT, `${site.indexNowKey}.txt`), site.indexNowKey);
-writeFileSync(join(OUT, 'llms.txt'), `# Crewscale\n\n> AI implementation for small businesses, based in ${site.city}, ${site.region}. Crewscale installs AI one process at a time: phone answering, quoting and follow-up, invoicing and collections, scheduling, owner reporting, and custom internal tools.\n\n## Services\n${services.map((s) => `- [${s.title}](${site.domain}/services/${s.slug}): ${s.short}`).join('\n')}\n\n## Industries\n${industries.map((i) => `- [AI for ${i.name} companies](${site.domain}/industries/${i.slug})`).join('\n')}\n\n## Contact\n- [Book a free audit](${site.domain}/contact)\n`);
+writeFileSync(join(OUT, 'llms.txt'), `# Crewscale\n\n> AI implementation for small businesses, based in ${site.city}, ${site.region}. Crewscale installs AI one process at a time: phone answering, quoting and follow-up, invoicing and collections, scheduling, owner reporting, and custom internal tools.\n\n## Services\n${services.map((s) => `- [${s.title}](${site.domain}/services/${s.slug}): ${s.short}`).join('\n')}\n\n## Industries\n${industries.map((i) => `- [AI for ${i.name} companies](${site.domain}/industries/${i.slug})`).join('\n')}\n\n## Guides\n${guides.map((g) => `- [${g.title}](${site.domain}/guides/${g.slug}): ${g.desc}`).join('\n')}\n\n## Contact\n- [Book a free audit](${site.domain}/contact)\n`);
 console.log(`Built ${pages.length} pages into ./${OUT}`);
