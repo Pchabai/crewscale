@@ -126,6 +126,23 @@ layout({
 </div>
 </section></div>
 
+<section class="pad" style="padding-bottom:72px"><div class="wrap stack-lg">
+<div class="stack narrow"><div class="eyebrow">Sound like your day?</div><h2>It all comes at you at once. AI puts it in order.</h2>
+<p class="muted" style="font-size:19px">Calls, texts, emails, and overdue invoices do not wait their turn. Crewscale sets up AI to catch each one, handle the routine ones, and hand you a short list of what actually needs you.</p></div>
+<p class="sr-only">Animation: missed calls, texts, emails and overdue invoices pile up faster and faster, pass through the Crewscale AI, and come out as a short organized summary: 6 calls answered, 4 jobs booked, 3 quotes sent, 2 invoices paid, and 1 item flagged for the owner.</p>
+<div class="flow" id="flow" aria-hidden="true">
+<div class="flow-chaos"></div>
+<div style="position:relative"><div class="flow-badge" style="position:static;text-align:center;margin-bottom:18px">Unread <b>0</b></div><div class="flow-core"><svg viewBox="0 0 28 28" fill="#0A1A2F"><rect x="2" y="16" width="6" height="10"/><rect x="11" y="9" width="6" height="17"/><rect x="20" y="2" width="6" height="24"/></svg><small>Crewscale AI</small></div></div>
+<div class="flow-tidy"><div class="eyebrow">Same day, handled</div><h3>What happened while you worked</h3>
+<ul>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>6</b>calls answered</li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>4</b>jobs booked on the calendar</li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>3</b>quotes sent and followed up</li>
+<li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>2</b>overdue invoices paid</li>
+<li class="you"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2 4 2 4H5"/></svg><b>1</b>needs you: unhappy review, call back</li>
+</ul></div>
+</div>
+</div></section>
 <section class="band"><div class="wrap grid3">
 <div><h2>Stop missing calls</h2><p>Every call, text, and web request gets an answer, day or night.</p></div>
 <div><h2>Get paid sooner</h2><p>Invoices go out on time and follow-up never forgets.</p></div>
@@ -169,7 +186,8 @@ ${serviceList()}
 <div class="stack narrow"><div class="eyebrow">Guides</div><h2>Straight answers before you spend anything</h2></div>
 <div class="grid2">${guides.map((g) => `<a class="card stack" href="/guides/${g.slug}"><h3>${g.title}</h3><p class="muted" style="font-size:16px">${g.desc}</p></a>`).join('')}</div>
 </div></section>
-${cta()}`,
+${cta()}
+<script src="/flow.js" defer></script>`,
 });
 
 // ---------- Services ----------
@@ -358,6 +376,7 @@ layout({
 // ---------- Static files ----------
 copyFileSync('src/styles.css', join(OUT, 'styles.css'));
 copyFileSync('src/form.js', join(OUT, 'form.js'));
+copyFileSync('src/flow.js', join(OUT, 'flow.js'));
 writeFileSync(join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect width="28" height="28" fill="#0A1A2F"/><g fill="#FF8A33"><rect x="4" y="16" width="5" height="8"/><rect x="11.5" y="10" width="5" height="14"/><rect x="19" y="4" width="5" height="20"/></g></svg>`);
 const listed = pages.filter((p) => p.path !== '/404');
 const today = new Date().toISOString().slice(0, 10);
